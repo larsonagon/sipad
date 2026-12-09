@@ -19,3 +19,51 @@
 @media (max-width: 720px) { .ip-act dl { grid-template-columns: 1fr; } }
 .ip-panel { margin: 1.4rem 0; text-align: left; }
 .ip-panel > h2 { font-size: 18px; margin: 0 0 4px; color: #0f172a; }
+
+/* ---------- Página de respuestas (/segtec/respuestas.html) ---------- */
+.ir-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+.ir-cifra { background: #fff; border: 1px solid #e6eaf0; border-radius: 12px; padding: 12px 14px; }
+.ir-cifra b { display: block; font-size: 24px; line-height: 1.1; color: #0d3f77; font-variant-numeric: tabular-nums; }
+.ir-cifra span { font-size: 12.5px; color: #64748b; }
+.ir-filtros { background: #fff; border: 1px solid #e6eaf0; border-radius: 14px; padding: 14px; display: grid; gap: 12px; margin-bottom: 12px; }
+.ir-fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ir-fila select, .ir-fila input[type=search] { font: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: #1f2937; min-height: 40px; }
+.ir-fila select { flex: 1 1 260px; max-width: 420px; }
+.ir-fila input[type=search] { flex: 2 1 260px; }
+.ir-enlace-btn { background: none; border: none; color: #0d3f77; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 4px; }
+.ir-resultado { font-size: 13px; color: #64748b; margin-left: auto; }
+.ir-grupo { background: #fff; border: 1px solid #e6eaf0; border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+.ir-grupo-cab { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px 14px; cursor: pointer; background: #f8fafc; }
+.ir-grupo-cab:hover { background: #f1f5f9; }
+.ir-grupo-cab h3 { margin: 0; font-size: 15px; color: #0f172a; flex: 1 1 260px; }
+.ir-grupo-cab .ir-meta { font-size: 13px; color: #475569; font-variant-numeric: tabular-nums; }
+.ir-flecha { display: inline-block; width: 14px; color: #64748b; transition: transform .15s; }
+.ir-abierto > .ir-grupo-cab .ir-flecha, .ir-abierto > .ir-envio-cab .ir-flecha { transform: rotate(90deg); }
+.ir-envio { border-top: 1px solid #eef2f6; }
+.ir-envio-cab { display: grid; grid-template-columns: 22px 14px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 14px; cursor: pointer; }
+.ir-envio-cab:hover { background: #fafcff; }
+.ir-envio-cab input { width: 17px; height: 17px; margin: 0; }
+.ir-envio-nombre { font-weight: 600; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ir-envio-nombre small { font-weight: 400; color: #64748b; font-size: 12.5px; margin-left: 6px; }
+.ir-envio-cab .ir-meta { font-size: 12.5px; color: #64748b; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ir-insignia { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: #eef2f8; color: #0d3f77; white-space: nowrap; }
+.ir-insignia.repetido { background: #fff7ed; color: #9a3412; }
+.ir-insignia.incorporado { background: #e7f6ec; color: #12864e; }
+.ir-insignia.descartado { background: #fee2e2; color: #991b1b; }
+.ir-detalle { padding: 4px 14px 14px 60px; }
+.ir-tarea { border-top: 1px solid #f1f3f5; }
+.ir-tarea > summary { cursor: pointer; padding: 8px 0; font-size: 13.5px; color: #0f172a; font-weight: 600; }
+.ir-tarea > summary small { font-weight: 400; color: #64748b; margin-left: 6px; }
+.ir-tarea dl { display: grid; grid-template-columns: 170px 1fr; gap: 3px 10px; margin: 0 0 10px 18px; font-size: 13px; }
+.ir-tarea dt { color: #64748b; font-size: 12.5px; }
+.ir-tarea dd { margin: 0; white-space: pre-line; color: #334155; }
+.ir-lote { position: sticky; bottom: 0; z-index: 5; background: #0d3f77; color: #fff; border-radius: 12px 12px 0 0; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; box-shadow: 0 -6px 16px rgba(13,63,119,.2); }
+.ir-lote button { font: inherit; font-weight: 700; font-size: 13.5px; border-radius: 9px; padding: 8px 14px; cursor: pointer; border: 1.5px solid #fff; background: #fff; color: #0d3f77; }
+.ir-lote button.sec { background: transparent; color: #fff; }
+.ir-resumen-panel { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+@media (max-width: 720px) {
+  .ir-envio-cab { grid-template-columns: 22px 14px minmax(0, 1fr); }
+  .ir-envio-cab .ir-meta, .ir-envio-cab .ir-insignias { grid-column: 3; }
+  .ir-detalle { padding-left: 14px; }
+  .ir-tarea dl { grid-template-columns: 1fr; }
+}

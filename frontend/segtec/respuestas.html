@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respuestas del ICAF por enlace – SIPAD</title>
+<link rel="stylesheet" href="/css/core/sipad-ui.css">
+<link rel="stylesheet" href="/css/core/notifications.css">
+<link rel="stylesheet" href="/verificacion/verificacion.css">
+<link rel="stylesheet" href="/segtec/publico.css">
+  <!-- SIPAD-PWA -->
+  <meta name="theme-color" content="#0E4A57">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/css/core/mobile.css">
+  <!-- /SIPAD-PWA -->
+</head>
+<body>
+  <div id="header"></div>
+  <main class="module-page vr-page">
+    <div class="module-header premium-header">
+      <h1>Respuestas del ICAF por enlace</h1>
+      <p class="module-subtext">
+        Lo que enviaron los funcionarios, organizado por dependencia. Filtre, abra solo lo que necesite
+        revisar e incorpore al ICAF una respuesta, varias o una dependencia completa.
+      </p>
+    </div>
+    <nav class="vr-modos" aria-label="Vista">
+      <a href="#respuestas" id="modoRespuestas" class="on">Respuestas</a>
+      <a href="#medicion" id="modoMedicion">Medición</a>
+    </nav>
+    <div id="vista"></div>
+    <div style="margin-top:18px;"><a class="vr-muted" href="/segtec/segtec.html">← Volver a actividades</a></div>
+  </main>
+  <div id="sipad-notifications"></div>
+  <script type="module" src="/segtec/respuestas.js"></script>
+</body>
+</html>
