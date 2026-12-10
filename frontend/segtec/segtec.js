@@ -500,6 +500,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (esSuperAdmin || esArchivista) {
         renderFiltros();
+        document.getElementById('descargarIcafBtn')?.classList.remove('hidden');
       }
 
       renderTabla(actividadesCache);
@@ -508,6 +509,58 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.error(error);
       mostrarError('Error de conexión con el servidor.');
     }
+  }
+
+  // =====================================================
+  // DESCARGAR ACTIVIDADES (CSV) — todas las columnas del ICAF
+  // =====================================================
+
+  const CSV_PRIMERO = [
+    ['dependencia', 'Dependencia'], ['funcionario', 'Funcionario'], ['cargo', 'Cargo'],
+    ['nombre', 'Actividad'], ['frecuencia', 'Frecuencia'],
+    ['descripcion_funcional', 'Descripción funcional'],
+    ['documentos_generados', 'Documentos generados'],
+    ['formato_produccion', 'Formato de producción'], ['estado_general', 'Estado']
+  ];
+  const CSV_OMITIR = ['id', 'usuario_id', 'dependencia_id', 'entidad_id', 'proceso_id', 'funcionario_externo'];
+
+  function csvCelda(v) {
+    if (v === null || v === undefined) return '';
+    if (Array.isArray(v)) v = v.map(x => (x && typeof x === 'object') ? (x.nombre || JSON.stringify(x)) : x).join(' | ');
+    else if (typeof v === 'object') v = JSON.stringify(v);
+    return '"' + String(v).replace(/"/g, '""') + '"';
+  }
+
+  function descargarActividadesCSV() {
+    const lista = actividadesCache || [];
+    if (!lista.length) { mostrarError('No hay actividades para descargar.'); return; }
+
+    const usadas = new Set(CSV_PRIMERO.map(c => c[0]).concat(CSV_OMITIR));
+    const resto = [];
+    lista.forEach(a => Object.keys(a).forEach(k => { if (!usadas.has(k)) { usadas.add(k); resto.push(k); } }));
+
+    const columnas = CSV_PRIMERO.concat([['__origen', 'Origen']], resto.map(k => [k, k]));
+    const filas = [columnas.map(c => csvCelda(c[1])).join(';')];
+    lista.forEach(a => {
+      filas.push(columnas.map(c => csvCelda(
+        c[0] === '__origen' ? (a.funcionario_externo ? 'ICAF por enlace' : 'Formulario con usuario') : a[c[0]]
+      )).join(';'));
+    });
+
+    const blob = new Blob(['\uFEFF' + filas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = 'Actividades-ICAF.csv';
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => window.URL.revokeObjectURL(url), 1500);
+  }
+
+  const descargarIcafBtn = document.getElementById('descargarIcafBtn');
+  if (descargarIcafBtn) {
+    descargarIcafBtn.addEventListener('click', descargarActividadesCSV);
   }
 
   // =====================================================
